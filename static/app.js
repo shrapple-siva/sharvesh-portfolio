@@ -30,6 +30,13 @@ function renderProfile(profile) {
   document.getElementById("hero-bio").textContent = profile.bio;
   document.getElementById("link-github").href = profile.links.github;
   document.getElementById("link-linkedin").href = profile.links.linkedin;
+  if (profile.links?.google_form) {
+    const gf = document.getElementById("google-form-link");
+    if (gf) {
+      gf.href = profile.links.google_form;
+      gf.hidden = false;
+    }
+  }
   if (profile.email) {
     const heroEmail = document.getElementById("hero-email");
     const contactEmail = document.getElementById("contact-email-link");
@@ -523,86 +530,7 @@ function setupShrappleChatbot() {
   });
 }
 
-function setupOtpExchange() {
-  const reqForm = document.getElementById("otp-request-form");
-  const verForm = document.getElementById("otp-verify-form");
-  const unlockedBox = document.getElementById("otp-unlocked-box");
-  const feedback = document.getElementById("otp-feedback");
-  const sentNote = document.getElementById("otp-sent-note");
-  const badge = document.getElementById("otp-service-badge");
-  if (!reqForm || !verForm || !unlockedBox) return;
-
-  let activePhone = "";
-
-  fetchJson("/api/phone/status")
-    .then((status) => {
-      if (badge) {
-        badge.textContent = status.enabled ? "SMS OTP READY" : "SETUP PENDING";
-      }
-    })
-    .catch(() => {});
-
-  reqForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    feedback.className = "form-feedback";
-    feedback.textContent = "Sending OTP...";
-    const name = document.getElementById("otp-visitor-name").value;
-    const phone = document.getElementById("otp-visitor-phone").value;
-    try {
-      const res = await fetchJson("/api/phone/request-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone }),
-      });
-      activePhone = phone;
-      reqForm.hidden = true;
-      verForm.hidden = false;
-      sentNote.textContent = `6-digit OTP sent to ${res.masked_phone}. Valid for 5 minutes.`;
-      feedback.textContent = "";
-      document.getElementById("otp-code-input").focus();
-    } catch (err) {
-      feedback.classList.add("err");
-      feedback.textContent = err.message;
-    }
-  });
-
-  verForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    feedback.className = "form-feedback";
-    feedback.textContent = "Verifying OTP...";
-    const otp = document.getElementById("otp-code-input").value;
-    try {
-      const res = await fetchJson("/api/phone/verify-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: activePhone, otp }),
-      });
-      verForm.hidden = true;
-      unlockedBox.hidden = false;
-      document.getElementById("sharvesh-phone-display").textContent = res.sharvesh_phone;
-      feedback.classList.add("ok");
-      feedback.textContent = res.message;
-    } catch (err) {
-      feedback.classList.add("err");
-      feedback.textContent = err.message;
-    }
-  });
-
-  document.getElementById("otp-change-number")?.addEventListener("click", () => {
-    verForm.hidden = true;
-    reqForm.hidden = false;
-    feedback.textContent = "";
-  });
-
-  document.getElementById("copy-sharvesh-phone")?.addEventListener("click", (e) => {
-    const num = document.getElementById("sharvesh-phone-display").textContent;
-    navigator.clipboard?.writeText(num).catch(() => {});
-    e.target.textContent = "Copied ✓";
-  });
-}
-
 function setupControls() {
-  setupOtpExchange();
   setupShrappleChatbot();
   document.getElementById("replay-intro-btn")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -648,12 +576,14 @@ function setupControls() {
         body: JSON.stringify({
           name: form.name.value,
           email: form.email.value,
+          phone: form.phone ? form.phone.value : "",
           subject: form.subject.value,
           message: form.message.value,
         }),
       });
       feedback.classList.add("ok");
-      feedback.textContent = `${result.message} (ID #${result.submission.id})`;
+      const gformNote = result.google_form_synced ? " & forwarded to Google Form" : "";
+      feedback.textContent = `${result.message}${gformNote} (ID #${result.submission.id})`;
       form.reset();
     } catch (err) {
       feedback.classList.add("err");

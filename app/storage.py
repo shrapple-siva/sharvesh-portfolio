@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -26,30 +27,27 @@ class PortfolioStorage:
         return conn
 
     def _init_db(self) -> None:
-        with self._connect() as conn:
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS messages (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name TEXT NOT NULL,
-                    email TEXT NOT NULL,
-                    subject TEXT NOT NULL,
-                    message TEXT NOT NULL,
-                    created_at TEXT NOT NULL
+        with closing(self._connect()) as conn:
+            with conn:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS messages (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        name TEXT NOT NULL,
+                        email TEXT NOT NULL,
+                        phone TEXT NOT NULL DEFAULT '',
+                        subject TEXT NOT NULL,
+                        message TEXT NOT NULL,
+                        created_at TEXT NOT NULL
+                    )
+                    """
                 )
-                """
-            )
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS verified_contacts (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name TEXT NOT NULL,
-                    phone TEXT NOT NULL,
-                    verified_at TEXT NOT NULL
-                )
-                """
-            )
-            conn.commit()
+                cols = {
+                    row["name"]
+                    for row in conn.execute("PRAGMA table_info(messages)").fetchall()
+                }
+                if "phone" not in cols:
+                    conn.execute("ALTER TABLE messages ADD COLUMN phone TEXT NOT NULL DEFAULT ''")
 
     def get_profile(self) -> dict[str, Any]:
         """Return the full portfolio profile JSON."""
@@ -104,11 +102,12 @@ class PortfolioStorage:
         return project
 
     def save_message(
-        self, name: str, email: str, subject: str, message: str
+        self, name: str, email: str, subject: str, message: str, phone: str = ""
     ) -> dict[str, Any]:
-        """Validate and persist an incoming contact form message in SQLite."""
+        """Validate and persist an incoming contact/recipient submission in SQLite."""
         clean_name = name.strip()
         clean_email = email.strip()
+        clean_phone = phone.strip()
         clean_subject = subject.strip() or "Portfolio Inquiry"
         clean_message = message.strip()
 
@@ -120,21 +119,22 @@ class PortfolioStorage:
             raise ValueError("Please enter a message (at least 5 characters).")
 
         created_at = datetime.now(timezone.utc).isoformat()
-        with self._connect() as conn:
-            cursor = conn.execute(
-                """
-                INSERT INTO messages (name, email, subject, message, created_at)
-                VALUES (?, ?, ?, ?, ?)
-                """,
-                (clean_name, clean_email, clean_subject, clean_message, created_at),
-            )
-            conn.commit()
-            row_id = cursor.lastrowid
+        with closing(self._connect()) as conn:
+            with conn:
+                cursor = conn.execute(
+                    """
+                    INSERT INTO messages (name, email, phone, subject, message, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (clean_name, clean_email, clean_phone, clean_subject, clean_message, created_at),
+                )
+                row_id = cursor.lastrowid
 
         return {
             "id": row_id,
             "name": clean_name,
             "email": clean_email,
+            "phone": clean_phone,
             "subject": clean_subject,
             "message": clean_message,
             "created_at": created_at,
@@ -142,40 +142,11 @@ class PortfolioStorage:
 
     def list_messages(self, limit: int = 50) -> list[dict[str, Any]]:
         """Return recent contact form submissions."""
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
             rows = conn.execute(
                 """
-                SELECT id, name, email, subject, message, created_at
+                SELECT id, name, email, phone, subject, message, created_at
                 FROM messages
-                ORDER BY id DESC
-                LIMIT ?
-                """,
-                (limit,),
-            ).fetchall()
-        return [dict(row) for row in rows]
-
-    def save_verified_contact(self, name: str, phone: str) -> dict[str, Any]:
-        """Persist an OTP-verified visitor phone contact in SQLite."""
-        verified_at = datetime.now(timezone.utc).isoformat()
-        with self._connect() as conn:
-            cursor = conn.execute(
-                """
-                INSERT INTO verified_contacts (name, phone, verified_at)
-                VALUES (?, ?, ?)
-                """,
-                (name, phone, verified_at),
-            )
-            conn.commit()
-            row_id = cursor.lastrowid
-        return {"id": row_id, "name": name, "phone": phone, "verified_at": verified_at}
-
-    def list_verified_contacts(self, limit: int = 50) -> list[dict[str, Any]]:
-        """Return recent OTP-verified visitor phone requests."""
-        with self._connect() as conn:
-            rows = conn.execute(
-                """
-                SELECT id, name, phone, verified_at
-                FROM verified_contacts
                 ORDER BY id DESC
                 LIMIT ?
                 """,

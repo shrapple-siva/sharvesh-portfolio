@@ -125,16 +125,21 @@ class PortfolioApiTests(unittest.TestCase):
             body={
                 "name": "Recruiter",
                 "email": "recruiter@example.com",
+                "phone": "+91 9876543210",
                 "subject": "Internship",
                 "message": "Loved your AI & ML portfolio!",
             },
         )
         self.assertEqual(ok_status, 201)
-        self.assertEqual(json.loads(ok_raw)["status"], "received")
+        ok_data = json.loads(ok_raw)
+        self.assertEqual(ok_data["status"], "received")
+        self.assertEqual(ok_data["submission"]["phone"], "+91 9876543210")
 
         msg_status, msg_raw = self._request("/api/messages")
         self.assertEqual(msg_status, 200)
-        self.assertEqual(len(json.loads(msg_raw)["messages"]), 1)
+        messages = json.loads(msg_raw)["messages"]
+        self.assertEqual(len(messages), 1)
+        self.assertEqual(messages[0]["phone"], "+91 9876543210")
 
     def test_analytics_resume_metrics_and_ask_endpoints(self) -> None:
         status, raw = self._request("/api/analytics")
@@ -184,63 +189,6 @@ class PortfolioApiTests(unittest.TestCase):
         self.assertEqual(chat_data["bot"], "Shrapple2.0")
         self.assertTrue(len(chat_data["actions"]) >= 2)
         self.assertEqual(chat_data["actions"][0]["type"], "url")
-
-    def test_otp_phone_exchange_flow(self) -> None:
-        os.environ["SHARVESH_PHONE"] = "+91 9000012345"
-        os.environ["OTP_TEST_MODE"] = "true"
-        try:
-            status, raw = self._request("/api/phone/status")
-            self.assertEqual(status, 200)
-            self.assertTrue(json.loads(raw)["enabled"])
-
-            bad_num_status, _ = self._request(
-                "/api/phone/request-otp",
-                method="POST",
-                body={"name": "Recruiter", "phone": "12345"},
-            )
-            self.assertEqual(bad_num_status, 400)
-
-            req_status, req_raw = self._request(
-                "/api/phone/request-otp",
-                method="POST",
-                body={"name": "Recruiter", "phone": "9876543210"},
-            )
-            self.assertEqual(req_status, 200)
-            req_data = json.loads(req_raw)
-            self.assertEqual(req_data["status"], "otp_sent")
-            otp_code = req_data["test_otp"]
-
-            wrong_status, _ = self._request(
-                "/api/phone/verify-otp",
-                method="POST",
-                body={"phone": "9876543210", "otp": "000000" if otp_code != "000000" else "111111"},
-            )
-            self.assertEqual(wrong_status, 400)
-
-            ok_status, ok_raw = self._request(
-                "/api/phone/verify-otp",
-                method="POST",
-                body={"phone": "+919876543210", "otp": otp_code},
-            )
-            self.assertEqual(ok_status, 200)
-            ok_data = json.loads(ok_raw)
-            self.assertEqual(ok_data["status"], "verified")
-            self.assertEqual(ok_data["sharvesh_phone"], "+91 9000012345")
-
-            msg_status, msg_raw = self._request("/api/messages")
-            self.assertEqual(msg_status, 200)
-            self.assertEqual(len(json.loads(msg_raw)["verified_contacts"]), 1)
-
-            chat_status, chat_raw = self._request(
-                "/api/chat",
-                method="POST",
-                body={"message": "Give me his phone number"},
-            )
-            self.assertEqual(chat_status, 200)
-            self.assertEqual(json.loads(chat_raw)["topic"], "OTP Phone Exchange")
-        finally:
-            os.environ.pop("SHARVESH_PHONE", None)
-            os.environ.pop("OTP_TEST_MODE", None)
 
     def test_static_homepage_serves_html(self) -> None:
         status, html = self._request("/")

@@ -7,6 +7,9 @@ import mimetypes
 import os
 import sys
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,7 +19,6 @@ from urllib.parse import parse_qs, urlparse
 from app.analytics import build_json_resume, compute_academic_analytics
 from app.assistant import answer_portfolio_question
 from app.github_sync import GitHubSync
-from app.otp_service import OtpVerificationService
 from app.storage import PortfolioStorage
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -24,22 +26,50 @@ STATIC_DIR = ROOT_DIR / "static"
 DATA_DIR = ROOT_DIR / "data"
 
 
+def _forward_to_google_form(submission: dict[str, Any]) -> bool:
+    """Optionally forward recipient info to a configured Google Form formResponse endpoint."""
+    action_url = os.environ.get("GOOGLE_FORM_ACTION_URL", "").strip()
+    if not action_url:
+        return False
+
+    field_map = {
+        os.environ.get("GFORM_ENTRY_NAME", "").strip(): submission.get("name", ""),
+        os.environ.get("GFORM_ENTRY_EMAIL", "").strip(): submission.get("email", ""),
+        os.environ.get("GFORM_ENTRY_PHONE", "").strip(): submission.get("phone", ""),
+        os.environ.get("GFORM_ENTRY_SUBJECT", "").strip(): submission.get("subject", ""),
+        os.environ.get("GFORM_ENTRY_MESSAGE", "").strip(): submission.get("message", ""),
+    }
+    encoded_fields = {k: str(v) for k, v in field_map.items() if k}
+    if not encoded_fields:
+        return False
+
+    req = urllib.request.Request(
+        action_url,
+        data=urllib.parse.urlencode(encoded_fields).encode("utf-8"),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=6):
+            return True
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError):
+        return False
+
+
 def create_handler(
     storage: PortfolioStorage,
     github_sync: GitHubSync,
-    otp_service: OtpVerificationService | None = None,
 ) -> type[BaseHTTPRequestHandler]:
-    """Build a request handler class bound to storage, GitHub sync, and OTP service."""
+    """Build a request handler class bound to storage and GitHub sync instances."""
     started_at = time.monotonic()
     metrics = {"api_requests": 0}
-    otp_mgr = otp_service or OtpVerificationService()
 
     class PortfolioHandler(BaseHTTPRequestHandler):
         server_version = "SharveshPortfolioAPI/2.0"
 
         def log_message(self, format: str, *args: Any) -> None:
-            # Keep server output concise and structured
             sys.stdout.write(f"[api] {self.address_string()} - {format % args}\n")
+            sys.stdout.flush()
 
         def _send_json(self, status: int, payload: Any) -> None:
             body = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
@@ -67,7 +97,6 @@ def create_handler(
             provided_key = self.headers.get("X-Admin-Key", "").strip()
             if configured_key:
                 return provided_key == configured_key
-            # When no admin key is configured, allow local-only testing
             return self.client_address[0] in {"127.0.0.1", "::1"}
 
         def do_OPTIONS(self) -> None:
@@ -106,22 +135,7 @@ def create_handler(
                             "/api/chat",
                             "/api/ask",
                             "/api/contact",
-                            "/api/phone/status",
-                            "/api/phone/request-otp",
-                            "/api/phone/verify-otp",
                         ],
-                    },
-                )
-                return
-
-            if path == "/api/phone/status":
-                configured, detail = otp_mgr.is_configured()
-                self._send_json(
-                    HTTPStatus.OK,
-                    {
-                        "enabled": configured,
-                        "provider": detail if configured else None,
-                        "reason": None if configured else detail,
                     },
                 )
                 return
@@ -174,6 +188,9 @@ def create_handler(
 
             if path == "/api/profile":
                 profile = storage.get_profile()
+                google_form_url = os.environ.get("GOOGLE_FORM_VIEW_URL", "").strip()
+                if google_form_url:
+                    profile.setdefault("links", {})["google_form"] = google_form_url
                 self._send_json(HTTPStatus.OK, profile)
                 return
 
@@ -232,7 +249,6 @@ def create_handler(
                     HTTPStatus.OK,
                     {
                         "messages": storage.list_messages(),
-                        "verified_contacts": storage.list_verified_contacts(),
                     },
                 )
                 return
@@ -268,70 +284,26 @@ def create_handler(
                 self._send_json(HTTPStatus.OK, result)
                 return
 
-            if path == "/api/phone/request-otp":
-                try:
-                    data = self._read_json_body()
-                    result = otp_mgr.request_otp(
-                        visitor_name=str(data.get("name", "")),
-                        raw_phone=str(data.get("phone", "")),
-                    )
-                except ValueError as exc:
-                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
-                    return
-                except LookupError as exc:
-                    self._send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
-                    return
-                except RuntimeError as exc:
-                    self._send_json(HTTPStatus.BAD_GATEWAY, {"error": str(exc)})
-                    return
-                self._send_json(HTTPStatus.OK, result)
-                return
-
-            if path == "/api/phone/verify-otp":
-                try:
-                    data = self._read_json_body()
-                    verified = otp_mgr.verify_otp(
-                        raw_phone=str(data.get("phone", "")),
-                        otp_code=str(data.get("otp", "")),
-                    )
-                    saved = storage.save_verified_contact(
-                        name=verified["visitor_name"],
-                        phone=verified["visitor_phone"],
-                    )
-                except ValueError as exc:
-                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
-                    return
-                except LookupError as exc:
-                    self._send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
-                    return
-                self._send_json(
-                    HTTPStatus.OK,
-                    {
-                        "status": "verified",
-                        "sharvesh_phone": verified["sharvesh_phone"],
-                        "contact_id": saved["id"],
-                        "message": "Your number is verified! Here is Sharvesh's contact number.",
-                    },
-                )
-                return
-
             if path == "/api/contact":
                 try:
                     data = self._read_json_body()
                     saved = storage.save_message(
                         name=str(data.get("name", "")),
                         email=str(data.get("email", "")),
+                        phone=str(data.get("phone", "")),
                         subject=str(data.get("subject", "")),
                         message=str(data.get("message", "")),
                     )
                 except ValueError as exc:
                     self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                     return
+                forwarded = _forward_to_google_form(saved)
                 self._send_json(
                     HTTPStatus.CREATED,
                     {
                         "status": "received",
-                        "message": "Thanks for reaching out! Your message is saved.",
+                        "google_form_synced": forwarded,
+                        "message": "Thanks for reaching out! Your contact info has been saved.",
                         "submission": saved,
                     },
                 )
@@ -360,7 +332,6 @@ def create_handler(
             candidate = (STATIC_DIR / rel_path).resolve()
             static_root = STATIC_DIR.resolve()
             if not candidate.is_relative_to(static_root) or not candidate.is_file():
-                # Fallback to index.html for SPA routes, or 404 for missing assets
                 if "." in Path(rel_path).name:
                     self.send_error(HTTPStatus.NOT_FOUND, "File not found")
                     return
@@ -385,7 +356,7 @@ def run_server(host: str = "0.0.0.0", port: int | None = None) -> None:
     github_sync = GitHubSync(username=profile.get("handle", "shrapple-siva"))
     handler = create_handler(storage, github_sync)
     server = ThreadingHTTPServer((host, resolved_port), handler)
-    print(f"Serving Sharvesh Portfolio & Python API at http://localhost:{resolved_port}")
+    print(f"Serving Sharvesh Portfolio & Python API at http://localhost:{resolved_port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -364,46 +364,7 @@
             <a href="https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/" target="_blank" rel="noopener noreferrer">LinkedIn Profile &nearr;</a>
             <a href="https://github.com/shrapple-siva" target="_blank" rel="noopener noreferrer">GitHub (@shrapple-siva) &nearr;</a>
             <a href="https://chatgpt.com/u/sharveshtpr" target="_blank" rel="noopener noreferrer">ChatGPT Profile &nearr;</a>
-          </div>
-
-          <div id="phone-exchange-card" class="panel otp-card">
-            <div class="otp-head">
-              <div>
-                <span class="mono-label">MUTUAL PHONE EXCHANGE</span>
-                <h3>Need My Contact Number?</h3>
-              </div>
-              <span class="badge-emerald" id="otp-service-badge">SMS OTP</span>
-            </div>
-            <p class="panel-note">
-              Enter your name and 10-digit mobile number to receive a 6-digit SMS OTP. Once verified, my phone number unlocks immediately.
-            </p>
-
-            <form id="otp-request-form" class="otp-form">
-              <div class="form-grid">
-                <input id="otp-visitor-name" type="text" placeholder="Your name" required />
-                <input id="otp-visitor-phone" type="tel" placeholder="10-digit mobile (e.g. 9876543210)" required />
-              </div>
-              <button type="submit" class="btn btn-secondary full-width" id="send-otp-btn">Send SMS OTP &rarr;</button>
-            </form>
-
-            <form id="otp-verify-form" class="otp-form" hidden>
-              <p class="otp-sent-note" id="otp-sent-note"></p>
-              <div class="otp-verify-row">
-                <input id="otp-code-input" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" required />
-                <button type="submit" class="btn btn-primary" id="verify-otp-btn">Verify &amp; Unlock</button>
-              </div>
-              <button type="button" class="otp-reset-link" id="otp-change-number">Use a different number</button>
-            </form>
-
-            <div id="otp-unlocked-box" class="otp-unlocked" hidden>
-              <span class="mono-label">VERIFIED &bull; SHARVESH'S CONTACT NUMBER</span>
-              <div class="unlocked-row">
-                <strong id="sharvesh-phone-display"></strong>
-                <button type="button" class="btn-ghost" id="copy-sharvesh-phone">Copy</button>
-              </div>
-            </div>
-
-            <p id="otp-feedback" class="form-feedback" aria-live="polite"></p>
+            <a id="google-form-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Submit via Google Form &nearr;</a>
           </div>
         </div>
 
@@ -418,15 +379,21 @@
               <input id="contact-email" name="email" type="email" placeholder="you@company.com" required />
             </label>
           </div>
-          <label>
-            <span>Subject</span>
-            <input id="contact-subject" name="subject" type="text" placeholder="Internship / Collaboration" />
-          </label>
+          <div class="form-grid">
+            <label>
+              <span>Contact Number (Optional)</span>
+              <input id="contact-phone" name="phone" type="tel" placeholder="+91 98765 43210" />
+            </label>
+            <label>
+              <span>Subject</span>
+              <input id="contact-subject" name="subject" type="text" placeholder="Internship / Collaboration" />
+            </label>
+          </div>
           <label>
             <span>Message</span>
             <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about your team or project..." required></textarea>
           </label>
-          <button type="submit" class="btn btn-primary full-width">Send Message via Python API &rarr;</button>
+          <button type="submit" class="btn btn-primary full-width">Submit Contact Info &rarr;</button>
           <p id="contact-feedback" class="form-feedback" aria-live="polite"></p>
         </form>
       </div>
@@ -464,7 +431,6 @@
       <div class="shrapple-suggestions" id="shrapple-suggestions">
         <button type="button" data-msg="Show internships">Internships</button>
         <button type="button" data-msg="What is his CGPA?">CGPA</button>
-        <button type="button" data-msg="I want Sharvesh's phone number">Phone (OTP)</button>
         <button type="button" data-msg="Download resume">Resume</button>
         <button type="button" data-msg="How to contact Sharvesh?">Contact</button>
       </div>
