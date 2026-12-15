@@ -258,7 +258,77 @@ async function runApiPlayground(endpoint) {
   }
 }
 
+function playLaptopIntro() {
+  const intro = document.getElementById("laptop-intro");
+  const caption = document.getElementById("intro-caption");
+  if (!intro) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    intro.classList.add("is-done");
+    return;
+  }
+
+  intro.classList.remove("is-done", "phase-open", "phase-zoom");
+  if (caption) caption.textContent = "Opening Sharvesh's Engineering Workspace...";
+
+  const timers = [];
+  const finishIntro = () => {
+    timers.forEach((id) => clearTimeout(id));
+    intro.classList.add("is-done");
+  };
+
+  document.getElementById("skip-intro-btn")?.addEventListener("click", finishIntro, { once: true });
+
+  timers.push(
+    setTimeout(() => {
+      intro.classList.add("phase-open");
+      if (caption) caption.textContent = "Booting Python API & Verified Portfolio...";
+    }, 180)
+  );
+
+  timers.push(
+    setTimeout(() => {
+      intro.classList.add("phase-zoom");
+      if (caption) caption.textContent = "Entering Portfolio...";
+    }, 1950)
+  );
+
+  timers.push(
+    setTimeout(() => {
+      intro.classList.add("is-done");
+    }, 2680)
+  );
+}
+
+function setupScrollReveal() {
+  const targets = document.querySelectorAll(".section, .hero-telemetry, .hero-left");
+  targets.forEach((el) => el.classList.add("reveal-on-scroll"));
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
 function setupControls() {
+  document.getElementById("replay-intro-btn")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    playLaptopIntro();
+  });
   document.getElementById("print-resume-btn").addEventListener("click", () => window.print());
   document.getElementById("sim-sgpa").addEventListener("input", updateSimulator);
   document.getElementById("sim-credits").addEventListener("input", updateSimulator);
@@ -315,6 +385,8 @@ function setupControls() {
 
 async function init() {
   document.getElementById("year").textContent = new Date().getFullYear();
+  playLaptopIntro();
+  setupScrollReveal();
   setupControls();
 
   try {

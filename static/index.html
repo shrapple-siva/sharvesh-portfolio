@@ -11,6 +11,57 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <!-- 3D Laptop Opening Intro Overlay -->
+  <div id="laptop-intro" class="laptop-intro no-print" aria-hidden="true">
+    <div class="laptop-floor-glow"></div>
+    <div class="laptop-stage">
+      <div class="laptop-rig" id="laptop-rig">
+        <div class="laptop-lid">
+          <div class="lid-back">
+            <div class="lid-logo">S</div>
+          </div>
+          <div class="lid-front">
+            <div class="webcam-dot"></div>
+            <div class="screen-glass">
+              <div class="screen-sheen"></div>
+              <div class="mini-os-bar">
+                <div class="mini-dots"><span></span><span></span><span></span></div>
+                <span class="mini-url">sharvesh-portfolio-api.onrender.com</span>
+              </div>
+              <div class="mini-boot">
+                <div class="boot-badge">PYTHON 3.14 ENGINE &bull; BOOTING WORKSPACE</div>
+                <div class="boot-title">Sharvesh Sivakumar</div>
+                <div class="boot-sub">B.E. CSE (AI &amp; ML) &bull; CGPA 8.714</div>
+                <ul class="boot-steps">
+                  <li class="boot-step s1"><span>&#10003;</span> Initializing REST API &amp; SQLite Store</li>
+                  <li class="boot-step s2"><span>&#10003;</span> Verifying 49 Credits &amp; Lab Grades</li>
+                  <li class="boot-step s3"><span>&#10003;</span> Launching Interactive Portfolio</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-hinge"></div>
+        </div>
+
+        <div class="laptop-base">
+          <div class="keyboard-well">
+            <div class="key-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="key-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="key-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="key-row space-row"><span></span><span class="spacebar"></span><span></span></div>
+          </div>
+          <div class="trackpad"></div>
+          <div class="base-lip"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-hud">
+      <span class="intro-caption" id="intro-caption">Opening Sharvesh's Engineering Workspace...</span>
+      <button type="button" class="skip-intro-btn" id="skip-intro-btn">Skip Intro &rarr;</button>
+    </div>
+  </div>
+
   <div class="dot-backdrop" aria-hidden="true"></div>
 
   <header class="topbar no-print">
@@ -30,6 +81,7 @@
       </nav>
 
       <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="replay-intro-btn" title="Replay 3D Laptop Intro">&#9654; Intro</button>
         <a href="/api/resume.json?download=true" class="btn-ghost" title="Download structured JSON Resume">JSON Resume</a>
         <button type="button" class="btn-emerald-sm" id="print-resume-btn">Print Resume</button>
       </div>
