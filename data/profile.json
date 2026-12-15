@@ -1,0 +1,104 @@
+{
+  "name": "Sharvesh Sivakumar",
+  "display_name": "SHARVESH S",
+  "handle": "shrapple-siva",
+  "headline": "CSE (AI & ML) Engineering Student building smart automation, data science, and Python API experiences.",
+  "tagline": "AI & ML Undergrad • Python & Data Science • Smart Automation",
+  "institution": "St. Joseph's Institute of Technology (An Autonomous Institution)",
+  "location": "Semmancheri, Chennai, India",
+  "degree": "B.E. Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+  "bio": "I am an engineering student specializing in Artificial Intelligence and Machine Learning at St. Joseph's Institute of Technology, Chennai. With a current CGPA of 8.714 across 49 completed credits, I love combining C programming, data science, smart automation technologies, and Python web APIs to turn ideas into live, interactive products.",
+  "cgpa": 8.714,
+  "credits_completed": 49,
+  "links": {
+    "github": "https://github.com/shrapple-siva",
+    "linkedin": "https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/",
+    "chatgpt_profile": "https://chatgpt.com/u/sharveshtpr"
+  },
+  "skills": [
+    {
+      "category": "Programming & APIs",
+      "accent": "coral",
+      "items": [
+        "Python (REST APIs & Automation)",
+        "C Programming",
+        "JavaScript / HTML / CSS",
+        "SQLite & JSON Data Modeling"
+      ]
+    },
+    {
+      "category": "AI, ML & Data Science",
+      "accent": "lime",
+      "items": [
+        "Fundamentals of Data Science",
+        "Statistics & Numerical Methods",
+        "Data Science Lab Workflows",
+        "Physics for Information Science"
+      ]
+    },
+    {
+      "category": "Smart Systems & Engineering",
+      "accent": "cyan",
+      "items": [
+        "Smart Automation Technologies (O Grade Lab)",
+        "Problem Solving & Algorithmic Thinking",
+        "Engineering Graphics & Technical Design",
+        "Technical & Professional Communication"
+      ]
+    }
+  ],
+  "academics": [
+    {
+      "semester": "Semester 1",
+      "exam_session": "Nov 2025",
+      "credits_registered": 25,
+      "credits_completed": 25,
+      "sgpa": 8.88,
+      "cgpa": 8.88,
+      "highlights": [
+        "O Grade in Physics and Chemistry Laboratory",
+        "A+ in Problem Solving and Programming in C & C Lab",
+        "A+ in Software Training Course - I"
+      ],
+      "courses": [
+        { "code": "HS4101", "name": "Communicative English", "grade": "A+", "points": 9, "credits": 3 },
+        { "code": "MA4102", "name": "Engineering Mathematics", "grade": "A", "points": 8, "credits": 4 },
+        { "code": "PH4103", "name": "Engineering Physics", "grade": "A+", "points": 9, "credits": 3 },
+        { "code": "CY4104", "name": "Engineering Chemistry", "grade": "A+", "points": 9, "credits": 3 },
+        { "code": "GE4106", "name": "Engineering Graphics", "grade": "A+", "points": 9, "credits": 4 },
+        { "code": "BS4108", "name": "Physics and Chemistry Laboratory", "grade": "O", "points": 10, "credits": 2 },
+        { "code": "GE4151", "name": "Heritage of Tamils", "grade": "A", "points": 8, "credits": 1 },
+        { "code": "GE4109", "name": "Problem Solving and Programming in C", "grade": "A+", "points": 9, "credits": 3 },
+        { "code": "GE4110", "name": "Programming in C Laboratory", "grade": "A+", "points": 9, "credits": 2 },
+        { "code": "SD4111", "name": "Aptitude Course - I", "grade": "C", "points": 5, "credits": 0 },
+        { "code": "SD4112", "name": "Software Training Course - I", "grade": "A+", "points": 9, "credits": 0 }
+      ]
+    },
+    {
+      "semester": "Semester 2",
+      "exam_session": "May 2026",
+      "credits_registered": 24,
+      "credits_completed": 24,
+      "sgpa": 8.542,
+      "cgpa": 8.714,
+      "highlights": [
+        "O Grade in Smart Automation Laboratory",
+        "A+ in Data Science Laboratory",
+        "A in Fundamentals of Data Science & Statistics"
+      ],
+      "courses": [
+        { "code": "HS4201", "name": "Professional English", "grade": "A+", "points": 9, "credits": 3 },
+        { "code": "MA4202", "name": "Statistics and Numerical Methods", "grade": "A", "points": 8, "credits": 4 },
+        { "code": "GE4204", "name": "Environmental Science and Engineering", "grade": "A+", "points": 9, "credits": 3 },
+        { "code": "PH4251", "name": "Physics for Information Science", "grade": "A", "points": 8, "credits": 3 },
+        { "code": "GE4251", "name": "Tamils and Technology", "grade": "A+", "points": 9, "credits": 1 },
+        { "code": "CS4201", "name": "Fundamentals of Data Science", "grade": "A", "points": 8, "credits": 3 },
+        { "code": "CS4209", "name": "Data Science Laboratory", "grade": "A+", "points": 9, "credits": 2 },
+        { "code": "BE4252", "name": "Fundamentals of Smart Automation Technologies", "grade": "A", "points": 8, "credits": 3 },
+        { "code": "SD4210", "name": "Aptitude Course - II", "grade": "C", "points": 5, "credits": 0 },
+        { "code": "BE4201", "name": "Smart Automation Laboratory", "grade": "O", "points": 10, "credits": 2 },
+        { "code": "SD4211", "name": "Communication Skill Enhancement", "grade": "B+", "points": 7, "credits": 0 }
+      ]
+    }
+  ]
+}

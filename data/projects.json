@@ -1,0 +1,46 @@
+[
+  {
+    "id": "portfolio-python-api",
+    "title": "Public Portfolio & Python REST API",
+    "category": "Web & API",
+    "status": "Live Build",
+    "featured": true,
+    "summary": "A bold, expressive personal portfolio backed by a zero-dependency Python REST API, SQLite message storage, live GitHub repository sync, and an interactive API explorer.",
+    "stack": ["Python 3", "REST API", "SQLite", "HTML/CSS/JS"],
+    "url": "https://github.com/shrapple-siva",
+    "source": "curated"
+  },
+  {
+    "id": "smart-automation-lab",
+    "title": "Smart Automation Lab Showcase (O-Grade)",
+    "category": "Automation",
+    "status": "Academic Highlight",
+    "featured": true,
+    "summary": "Hands-on smart automation and sensor-logic coursework completed in Semester 2 (BE4201) earning an O (10/10) grade point.",
+    "stack": ["Smart Automation", "Embedded Logic", "Sensors", "Engineering Systems"],
+    "url": "",
+    "source": "transcript"
+  },
+  {
+    "id": "data-science-lab",
+    "title": "Data Science & Numerical Computing Labs",
+    "category": "AI & Data Science",
+    "status": "Academic Highlight",
+    "featured": true,
+    "summary": "Statistical modeling, numerical methods, and data science lab explorations from Semester 2 (CS4201 / CS4209 / MA4202).",
+    "stack": ["Data Science", "Statistics", "Numerical Methods", "Analytics"],
+    "url": "",
+    "source": "transcript"
+  },
+  {
+    "id": "c-problem-solving",
+    "title": "Algorithmic Problem Solving in C",
+    "category": "Core CS",
+    "status": "Academic Highlight",
+    "featured": false,
+    "summary": "Foundational algorithms, control structures, and laboratory implementations from GE4109 and GE4110 (A+ Grade).",
+    "stack": ["C", "Algorithms", "Problem Solving"],
+    "url": "",
+    "source": "transcript"
+  }
+]

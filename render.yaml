@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: sharvesh-portfolio-api
+    runtime: python
+    plan: free
+    buildCommand: python --version
+    startCommand: python -m app.server
+    healthCheckPath: /api/health
