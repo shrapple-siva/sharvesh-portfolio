@@ -79,7 +79,10 @@ class PortfolioApiTests(unittest.TestCase):
             with urllib.request.urlopen(req, timeout=5) as resp:
                 return resp.status, resp.read().decode("utf-8")
         except urllib.error.HTTPError as err:
-            return err.code, err.read().decode("utf-8")
+            try:
+                return err.code, err.read().decode("utf-8")
+            finally:
+                err.close()
 
     def test_health_and_profile_endpoints(self) -> None:
         status, raw = self._request("/api/health")
@@ -132,10 +135,39 @@ class PortfolioApiTests(unittest.TestCase):
         self.assertEqual(msg_status, 200)
         self.assertEqual(len(json.loads(msg_raw)["messages"]), 1)
 
+    def test_analytics_resume_metrics_and_ask_endpoints(self) -> None:
+        status, raw = self._request("/api/analytics")
+        self.assertEqual(status, 200)
+        analytics = json.loads(raw)
+        self.assertEqual(analytics["total_credits"], 49)
+        self.assertEqual(analytics["total_weighted_points"], 427)
+        self.assertEqual(analytics["o_grades"], 2)
+        self.assertAlmostEqual(analytics["cgpa"], 8.714)
+
+        status, raw = self._request("/api/resume.json")
+        self.assertEqual(status, 200)
+        resume = json.loads(raw)
+        self.assertEqual(resume["basics"]["name"], "Sharvesh Sivakumar")
+
+        status, raw = self._request("/api/metrics")
+        self.assertEqual(status, 200)
+        metrics = json.loads(raw)
+        self.assertGreaterEqual(metrics["api_requests"], 3)
+
+        status, raw = self._request(
+            "/api/ask",
+            method="POST",
+            body={"question": "What is Sharvesh's CGPA?"},
+        )
+        self.assertEqual(status, 200)
+        ask_data = json.loads(raw)
+        self.assertEqual(ask_data["topic"], "Academics & Grades")
+        self.assertIn("8.714", ask_data["answer"])
+
     def test_static_homepage_serves_html(self) -> None:
         status, html = self._request("/")
         self.assertEqual(status, 200)
-        self.assertIn("SHARVESH", html)
+        self.assertIn("sharvesh", html)
         self.assertIn("/app.js", html)
 
 

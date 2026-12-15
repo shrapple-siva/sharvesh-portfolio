@@ -6,12 +6,15 @@ import json
 import mimetypes
 import os
 import sys
+import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from app.analytics import build_json_resume, compute_academic_analytics
+from app.assistant import answer_portfolio_question
 from app.github_sync import GitHubSync
 from app.storage import PortfolioStorage
 
@@ -22,9 +25,11 @@ DATA_DIR = ROOT_DIR / "data"
 
 def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[BaseHTTPRequestHandler]:
     """Build a request handler class bound to storage and GitHub sync instances."""
+    started_at = time.monotonic()
+    metrics = {"api_requests": 0}
 
     class PortfolioHandler(BaseHTTPRequestHandler):
-        server_version = "SharveshPortfolioAPI/1.0"
+        server_version = "SharveshPortfolioAPI/2.0"
 
         def log_message(self, format: str, *args: Any) -> None:
             # Keep server output concise and structured
@@ -70,6 +75,8 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
             parsed = urlparse(self.path)
             path = parsed.path
             query = parse_qs(parsed.query)
+            if path.startswith("/api/"):
+                metrics["api_requests"] += 1
 
             if path == "/api/health":
                 self._send_json(
@@ -78,17 +85,57 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
                         "status": "ok",
                         "service": "sharvesh-portfolio-api",
                         "python": sys.version.split()[0],
+                        "uptime_seconds": round(time.monotonic() - started_at, 1),
                         "endpoints": [
                             "/api/health",
                             "/api/profile",
                             "/api/academics",
+                            "/api/analytics",
                             "/api/skills",
                             "/api/projects",
                             "/api/github",
+                            "/api/resume.json",
+                            "/api/metrics",
+                            "/api/ask",
                             "/api/contact",
                         ],
                     },
                 )
+                return
+
+            if path == "/api/analytics":
+                profile = storage.get_profile()
+                self._send_json(HTTPStatus.OK, compute_academic_analytics(profile))
+                return
+
+            if path == "/api/metrics":
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "uptime_seconds": round(time.monotonic() - started_at, 1),
+                        "api_requests": metrics["api_requests"],
+                        "messages_stored": len(storage.list_messages(limit=500)),
+                        "projects_curated": len(storage.get_projects()),
+                    },
+                )
+                return
+
+            if path == "/api/resume.json":
+                profile = storage.get_profile()
+                projects = storage.get_projects()
+                resume = build_json_resume(profile, projects)
+                body = json.dumps(resume, indent=2, ensure_ascii=False).encode("utf-8")
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                if query.get("download", ["false"])[0].lower() == "true":
+                    self.send_header(
+                        "Content-Disposition",
+                        'attachment; filename="sharvesh-sivakumar-resume.json"',
+                    )
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(body)
                 return
 
             if path == "/api/profile":
@@ -159,6 +206,26 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
             path = parsed.path
+            if path.startswith("/api/"):
+                metrics["api_requests"] += 1
+
+            if path == "/api/ask":
+                try:
+                    data = self._read_json_body()
+                    profile = storage.get_profile()
+                    projects = storage.get_projects()
+                    analytics = compute_academic_analytics(profile)
+                    result = answer_portfolio_question(
+                        str(data.get("question", "")),
+                        profile,
+                        projects,
+                        analytics,
+                    )
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                self._send_json(HTTPStatus.OK, result)
+                return
 
             if path == "/api/contact":
                 try:
