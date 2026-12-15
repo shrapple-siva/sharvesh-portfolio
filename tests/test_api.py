@@ -173,6 +173,17 @@ class PortfolioApiTests(unittest.TestCase):
         self.assertEqual(ask_data["topic"], "Internships & Experience")
         self.assertIn("The Entrepreneurship Network", ask_data["answer"])
 
+        status, raw = self._request(
+            "/api/chat",
+            method="POST",
+            body={"message": "I want to download his resume"},
+        )
+        self.assertEqual(status, 200)
+        chat_data = json.loads(raw)
+        self.assertEqual(chat_data["bot"], "Shrapple2.0")
+        self.assertTrue(len(chat_data["actions"]) >= 2)
+        self.assertEqual(chat_data["actions"][0]["type"], "url")
+
     def test_static_homepage_serves_html(self) -> None:
         status, html = self._request("/")
         self.assertEqual(status, 200)

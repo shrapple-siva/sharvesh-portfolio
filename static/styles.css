@@ -1483,3 +1483,230 @@ body {
   font-size: 0.78rem;
 }
 
+
+/* Shrapple2.0 Floating Chatbot */
+.shrapple-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.shrapple-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  background: #0d161d;
+  color: var(--text);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(16, 185, 129, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.shrapple-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 30px rgba(16, 185, 129, 0.35);
+}
+
+.shrapple-panel {
+  width: min(380px, 92vw);
+  height: 485px;
+  background: #0b1018;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.shrapple-panel[hidden] {
+  display: none;
+}
+
+.shrapple-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(15, 21, 30, 0.96));
+  border-bottom: 1px solid var(--border);
+}
+
+.shrapple-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shrapple-title strong {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.shrapple-title small {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--emerald-bright);
+}
+
+.shrapple-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.shrapple-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-msg.user {
+  align-items: flex-end;
+}
+
+.chat-msg.bot {
+  align-items: flex-start;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+}
+
+.chat-msg.user .chat-bubble {
+  background: var(--emerald);
+  color: #04120c;
+  font-weight: 600;
+}
+
+.chat-msg.bot .chat-bubble {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.chat-msg.bot .chat-bubble strong {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--emerald-bright);
+  margin-bottom: 4px;
+}
+
+.chat-msg.bot .chat-bubble p {
+  margin: 0;
+}
+
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chat-action-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald-bright);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-action-btn:hover {
+  background: rgba(16, 185, 129, 0.28);
+}
+
+.shrapple-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: rgba(15, 21, 30, 0.7);
+}
+
+.shrapple-suggestions button {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.shrapple-suggestions button:hover {
+  border-color: var(--border-accent);
+  color: var(--emerald-bright);
+}
+
+.shrapple-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.shrapple-form input {
+  flex: 1;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.shrapple-form button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--emerald);
+  color: #04120c;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.section-highlight {
+  outline: 2px solid var(--emerald);
+  outline-offset: 6px;
+  border-radius: 14px;
+}

@@ -97,6 +97,7 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
                             "/api/github",
                             "/api/resume.json",
                             "/api/metrics",
+                            "/api/chat",
                             "/api/ask",
                             "/api/contact",
                         ],
@@ -221,14 +222,15 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
             if path.startswith("/api/"):
                 metrics["api_requests"] += 1
 
-            if path == "/api/ask":
+            if path in {"/api/ask", "/api/chat"}:
                 try:
                     data = self._read_json_body()
                     profile = storage.get_profile()
                     projects = storage.get_projects()
                     analytics = compute_academic_analytics(profile)
+                    prompt = str(data.get("message") or data.get("question") or "")
                     result = answer_portfolio_question(
-                        str(data.get("question", "")),
+                        prompt,
                         profile,
                         projects,
                         analytics,

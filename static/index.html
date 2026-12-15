@@ -398,6 +398,48 @@
     <a href="#overview">Back to top &uarr;</a>
   </footer>
 
+  <!-- Shrapple2.0 Floating Solution-Directing Chatbot -->
+  <div id="shrapple-widget" class="shrapple-widget no-print">
+    <div id="shrapple-panel" class="shrapple-panel" hidden>
+      <div class="shrapple-head">
+        <div class="shrapple-title">
+          <span class="live-indicator"></span>
+          <div>
+            <strong>Shrapple2.0</strong>
+            <small>Portfolio Solution Navigator</small>
+          </div>
+        </div>
+        <button type="button" id="shrapple-close" class="shrapple-close" aria-label="Close Shrapple2.0">&times;</button>
+      </div>
+
+      <div id="shrapple-messages" class="shrapple-messages">
+        <div class="chat-msg bot">
+          <div class="chat-bubble">
+            <strong>Shrapple2.0</strong>
+            <p>Hi! Tell me what you need—internships, CGPA, projects, resume download, or contacting Sharvesh—and I'll give you the answer and take you straight there.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shrapple-suggestions" id="shrapple-suggestions">
+        <button type="button" data-msg="Show internships">Internships</button>
+        <button type="button" data-msg="What is his CGPA?">CGPA</button>
+        <button type="button" data-msg="Download resume">Resume</button>
+        <button type="button" data-msg="How to contact Sharvesh?">Contact</button>
+      </div>
+
+      <form id="shrapple-form" class="shrapple-form">
+        <input id="shrapple-input" type="text" placeholder="Ask Shrapple2.0 anything..." autocomplete="off" required />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <button type="button" id="shrapple-toggle" class="shrapple-toggle" aria-expanded="false" aria-controls="shrapple-panel">
+      <span class="live-indicator"></span>
+      <span>Shrapple2.0</span>
+    </button>
+  </div>
+
   <script src="/app.js"></script>
 </body>
 </html>

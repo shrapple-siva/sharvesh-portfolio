@@ -398,7 +398,133 @@ function setupScrollReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
+function executeChatAction(action, btnEl) {
+  if (action.type === "scroll" && action.target) {
+    const el = document.querySelector(action.target);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.classList.add("section-highlight");
+      setTimeout(() => el.classList.remove("section-highlight"), 1400);
+    }
+    return;
+  }
+
+  if (action.type === "semester") {
+    state.activeSemesterIndex = Number(action.target || 0);
+    if (state.academics) renderAcademics(state.academics);
+    const el = document.querySelector("#analytics");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  if (action.type === "print") {
+    window.print();
+    return;
+  }
+
+  if (action.type === "copy" && action.target) {
+    navigator.clipboard?.writeText(action.target).catch(() => {});
+    if (btnEl) btnEl.textContent = "Copied ✓";
+    return;
+  }
+
+  if (action.type === "url" && action.target) {
+    if (action.target.startsWith("/api/resume.json")) {
+      window.location.href = action.target;
+    } else {
+      window.open(action.target, "_blank", "noopener,noreferrer");
+    }
+  }
+}
+
+function setupShrappleChatbot() {
+  const toggle = document.getElementById("shrapple-toggle");
+  const panel = document.getElementById("shrapple-panel");
+  const closeBtn = document.getElementById("shrapple-close");
+  const form = document.getElementById("shrapple-form");
+  const input = document.getElementById("shrapple-input");
+  const messages = document.getElementById("shrapple-messages");
+  if (!toggle || !panel || !form || !messages) return;
+
+  const setOpen = (isOpen) => {
+    panel.hidden = !isOpen;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) input.focus();
+  };
+
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+
+  function appendUserMessage(text) {
+    const row = document.createElement("div");
+    row.className = "chat-msg user";
+    row.innerHTML = `<div class="chat-bubble">${escapeHtml(text)}</div>`;
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function appendBotMessage(data) {
+    const row = document.createElement("div");
+    row.className = "chat-msg bot";
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+
+    const label = document.createElement("strong");
+    label.textContent = `${data.bot || "Shrapple2.0"} • ${data.topic || "Solution"}`;
+    bubble.appendChild(label);
+
+    const p = document.createElement("p");
+    p.textContent = data.answer;
+    bubble.appendChild(p);
+
+    if (Array.isArray(data.actions) && data.actions.length) {
+      const actionBar = document.createElement("div");
+      actionBar.className = "chat-actions";
+      data.actions.forEach((act) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chat-action-btn";
+        b.textContent = act.label;
+        b.addEventListener("click", () => executeChatAction(act, b));
+        actionBar.appendChild(b);
+      });
+      bubble.appendChild(actionBar);
+    }
+
+    row.appendChild(bubble);
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  async function sendToShrapple(text) {
+    const clean = text.trim();
+    if (!clean) return;
+    appendUserMessage(clean);
+    input.value = "";
+    try {
+      const res = await fetchJson("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: clean }),
+      });
+      appendBotMessage(res);
+    } catch (err) {
+      appendBotMessage({ bot: "Shrapple2.0", topic: "Notice", answer: err.message, actions: [] });
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendToShrapple(input.value);
+  });
+
+  document.querySelectorAll("#shrapple-suggestions button").forEach((btn) => {
+    btn.addEventListener("click", () => sendToShrapple(btn.dataset.msg));
+  });
+}
+
 function setupControls() {
+  setupShrappleChatbot();
   document.getElementById("replay-intro-btn")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "instant" });
     playLaptopIntro();
