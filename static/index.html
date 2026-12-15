@@ -3,166 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sharvesh Sivakumar — CSE (AI & ML) Portfolio & Python API</title>
-  <meta name="description" content="Public engineering portfolio of Sharvesh Sivakumar (B.E. CSE - AI & ML at St. Joseph's Institute of Technology, Chennai), powered by a Python REST API." />
+  <title>Sharvesh Sivakumar | AI/ML Developer &amp; CSE Student</title>
+  <meta name="description" content="Sharvesh Sivakumar — B.E. Computer Science and Engineering (AI & ML) student at St. Joseph's Institute of Technology, Chennai. Powered by a live Python REST API." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-violet" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        <span>SHARVESH.DEV</span>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Sharvesh Sivakumar Home">
+        <span class="brand-badge">SS</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#academics">Academics</a>
-        <a href="#api-lab">API Lab</a>
-        <a href="#contact" class="nav-cta">Say Hi ↗</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#academics" class="nav-link">Academics</a>
+        <a href="#api-lab" class="nav-link">API Lab</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
+
+      <button type="button" class="cli-trigger" id="open-cli-btn" title="Open Interactive Terminal (Ctrl+K)">
+        <span class="cli-prompt">&gt;_</span>
+        <span>CLI</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="status-row">
-          <span class="pill pill-lime" id="api-status-pill">● API LIVE</span>
-          <span class="pill pill-outline">B.E. CSE (AI &amp; ML) • CHENNAI</span>
+  <main>
+    <section id="home" class="hero container">
+      <div class="hero-orbital-wrap">
+        <div class="orbital-ring ring-outer"></div>
+        <div class="orbital-ring ring-inner"></div>
+        <div class="hero-avatar">
+          <svg viewBox="0 0 120 120" class="avatar-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="55%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="#0b101d" stroke="url(#avatarGrad)" stroke-width="2" />
+            <circle cx="60" cy="60" r="40" fill="none" stroke="rgba(34,211,238,0.22)" stroke-dasharray="4 4" />
+            <text x="60" y="68" text-anchor="middle" fill="url(#avatarGrad)" font-family="Outfit, sans-serif" font-weight="800" font-size="32" letter-spacing="2">SS</text>
+          </svg>
         </div>
-        <h1 class="hero-title">
-          Building <span class="highlight-coral">Bold</span> Systems with
-          <span class="highlight-cyan">AI, Data</span> &amp; <span class="highlight-violet">Python APIs</span>
-        </h1>
-        <p class="hero-subtitle" id="hero-bio">
-          Loading engineering profile from Python API...
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
-          <a id="link-github" href="https://github.com/shrapple-siva" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-          <a id="link-linkedin" href="https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
-          <a id="link-chatgpt" href="https://chatgpt.com/u/sharveshtpr" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">ChatGPT Profile</a>
+        <div class="float-pill pill-left">
+          <span class="dot dot-cyan"></span>
+          <div>
+            <strong>AI &amp; ML • CSE</strong>
+            <small>Primary Track</small>
+          </div>
+        </div>
+        <div class="float-pill pill-right">
+          <span class="dot dot-violet"></span>
+          <div>
+            <strong>CGPA <span id="hero-cgpa-badge">8.714</span></strong>
+            <small id="hero-credits-badge">49 Credits • SJIT</small>
+          </div>
         </div>
       </div>
 
-      <aside class="hero-card-stack">
-        <div class="sticker-card card-coral">
-          <span class="sticker-label">CURRENT CGPA</span>
-          <strong class="sticker-value" id="stat-cgpa">8.714</strong>
-          <span class="sticker-sub">St. Joseph's Institute of Technology</span>
+      <div class="hero-content">
+        <div class="status-chip" id="api-status-pill">
+          <span class="pulse-dot"></span>
+          <span>API ONLINE</span>
         </div>
-        <div class="sticker-grid">
-          <div class="sticker-card card-lime">
-            <span class="sticker-label">CREDITS</span>
-            <strong class="sticker-value" id="stat-credits">49</strong>
-            <span class="sticker-sub">100% Completed</span>
-          </div>
-          <div class="sticker-card card-cyan">
-            <span class="sticker-label">TOP LABS</span>
-            <strong class="sticker-value">O Grade</strong>
-            <span class="sticker-sub">Smart Automation &amp; Sci Lab</span>
-          </div>
+
+        <h1 class="hero-title">
+          SHARVESH <span class="text-gradient">SIVAKUMAR</span>
+        </h1>
+
+        <p class="hero-role">
+          AI &amp; ML Engineering Student &bull; Python APIs &amp; Smart Automation
+        </p>
+
+        <p class="hero-bio" id="hero-bio">
+          Loading engineering profile from Python REST API...
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-gradient">View Projects <span>&rarr;</span></a>
+          <a id="link-github" href="https://github.com/shrapple-siva" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub</a>
+          <a href="#contact" class="btn btn-violet">Get in Touch</a>
         </div>
-        <div class="sticker-card card-dark">
-          <div class="terminal-head">
-            <span></span><span></span><span></span>
-            <small>GET /api/profile</small>
-          </div>
-          <pre class="mini-code" id="hero-json-preview">{
-  "name": "Sharvesh Sivakumar",
-  "degree": "B.E. CSE (AI & ML)",
-  "cgpa": 8.714
-}</pre>
+
+        <div class="connect-row">
+          <span class="connect-label">Connect:</span>
+          <a id="link-linkedin" href="https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/" target="_blank" rel="noopener noreferrer" class="icon-btn" title="LinkedIn">in</a>
+          <a id="link-github-icon" href="https://github.com/shrapple-siva" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub">GH</a>
+          <a id="link-chatgpt" href="https://chatgpt.com/u/sharveshtpr" target="_blank" rel="noopener noreferrer" class="icon-btn" title="ChatGPT Profile">AI</a>
+          <button type="button" class="icon-btn" id="open-cli-inline" title="Interactive Terminal">&gt;_</button>
         </div>
-      </aside>
+      </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>PYTHON REST APIS</span> ★
-        <span>ARTIFICIAL INTELLIGENCE</span> ★
-        <span>DATA SCIENCE</span> ★
-        <span>SMART AUTOMATION</span> ★
-        <span>C PROGRAMMING</span> ★
-        <span>STATISTICS &amp; NUMERICAL METHODS</span> ★
-        <span>PYTHON REST APIS</span> ★
-        <span>ARTIFICIAL INTELLIGENCE</span> ★
-        <span>DATA SCIENCE</span> ★
-        <span>SMART AUTOMATION</span> ★
+    <section id="about" class="section container">
+      <div class="section-header">
+        <span class="eyebrow-pill">ABOUT ME</span>
+        <h2>Engineering Practical <span class="text-cyan">Intelligence</span></h2>
+        <p class="section-subtitle">Combining foundational computer science, data science, and Python backend systems.</p>
       </div>
-    </div>
 
-    <section id="projects" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">01 / WORK &amp; BUILDS</span>
-          <h2>Projects &amp; Lab Showcases</h2>
+      <div class="about-layout">
+        <div class="glass-card about-main">
+          <p>
+            I am a <strong>B.E. Computer Science and Engineering (Artificial Intelligence &amp; Machine Learning)</strong> undergraduate at <strong>St. Joseph's Institute of Technology, Chennai</strong>, currently maintaining a cumulative GPA of <strong>8.714</strong> across 49 completed credits.
+          </p>
+          <blockquote class="quote-callout">
+            "From low-level algorithmic problem solving in C to smart automation labs and live Python REST APIs, I focus on building clean, reliable systems that work in the real world."
+          </blockquote>
         </div>
-        <div class="section-actions">
-          <span class="sync-badge" id="github-sync-status">Checking GitHub sync...</span>
-          <button type="button" class="btn btn-small" id="refresh-github-btn">↻ Sync GitHub</button>
+
+        <div class="pillars-grid">
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon icon-cyan">AI</div>
+            <h3>AI &amp; Machine Learning</h3>
+            <p>Exploring data-driven modeling, statistical methods, and applied machine learning fundamentals.</p>
+          </article>
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon icon-violet">API</div>
+            <h3>Python Web APIs</h3>
+            <p>Designing structured REST endpoints, SQLite persistence, and live GitHub data integrations.</p>
+          </article>
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon icon-cyan">DS</div>
+            <h3>Data Science &amp; Math</h3>
+            <p>Grounded in Statistics, Numerical Methods, Physics for Information Science, and Data Science Lab.</p>
+          </article>
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon icon-violet">SYS</div>
+            <h3>Smart Automation</h3>
+            <p>Awarded an O (10/10) grade in Smart Automation Laboratory for hands-on systems execution.</p>
+          </article>
         </div>
-      </div>
-
-      <div class="filter-bar" id="project-filters" role="tablist" aria-label="Project categories">
-        <button type="button" class="filter-chip active" data-category="all">All</button>
-      </div>
-
-      <div class="projects-grid" id="projects-grid">
-        <div class="skeleton-card">Loading projects from /api/projects...</div>
       </div>
     </section>
 
     <section id="skills" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">02 / TOOLKIT</span>
-          <h2>Engineering Stack &amp; Capabilities</h2>
+      <div class="section-header">
+        <span class="eyebrow-pill">TECHNICAL TOOLKIT</span>
+        <h2>Core Skills &amp; <span class="text-cyan">Capabilities</span></h2>
+        <p class="section-subtitle">Technologies and engineering foundations across software, data, and automation.</p>
+      </div>
+      <div class="skills-groups" id="skills-grid"></div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-header">
+        <span class="eyebrow-pill">FEATURED WORK</span>
+        <h2>Engineering &amp; Academic <span class="text-cyan">Projects</span></h2>
+        <p class="section-subtitle">Curated builds, academic lab highlights, and live-synced repositories from GitHub.</p>
+      </div>
+
+      <div class="projects-toolbar">
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="Project categories">
+          <button type="button" class="filter-chip active" data-category="all">All Projects</button>
+        </div>
+        <div class="sync-controls">
+          <span class="sync-pill" id="github-sync-status">Checking GitHub...</span>
+          <button type="button" class="btn-sync" id="refresh-github-btn">&#8635; Sync GitHub</button>
         </div>
       </div>
-      <div class="skills-grid" id="skills-grid"></div>
+
+      <div class="projects-grid" id="projects-grid">
+        <div class="glass-card">Loading projects from /api/projects...</div>
+      </div>
     </section>
 
     <section id="academics" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">03 / VERIFIED TRANSCRIPT</span>
-          <h2>Academic Record</h2>
-          <p class="section-note" id="academics-institution">St. Joseph's Institute of Technology (An Autonomous Institution)</p>
-        </div>
-        <div class="semester-tabs" id="semester-tabs" role="tablist"></div>
+      <div class="section-header">
+        <span class="eyebrow-pill">ACADEMIC BACKGROUND</span>
+        <h2>Education &amp; <span class="text-cyan">Transcript</span></h2>
+        <p class="section-subtitle" id="academics-institution">St. Joseph's Institute of Technology (An Autonomous Institution), Chennai</p>
       </div>
 
-      <div class="academic-summary" id="academic-summary"></div>
-      <div class="table-wrap">
-        <table class="grades-table">
-          <thead>
-            <tr>
-              <th>Code</th>
-              <th>Course Name</th>
-              <th>Credits</th>
-              <th>Points</th>
-              <th>Grade</th>
-            </tr>
-          </thead>
-          <tbody id="grades-tbody"></tbody>
-        </table>
+      <div class="glass-card degree-card">
+        <div class="degree-top">
+          <div>
+            <span class="badge-emerald">B.E. Degree Program</span>
+            <h3 id="degree-title">B.E. Computer Science and Engineering (AI &amp; ML)</h3>
+            <p class="degree-school">St. Joseph's Institute of Technology &bull; Old Mamallapuram Road, Semmancheri, Chennai</p>
+          </div>
+          <div class="degree-meta">
+            <span class="badge-purple">CGPA 8.714 &bull; 49 Credits</span>
+          </div>
+        </div>
+
+        <div class="semester-controls">
+          <div class="semester-tabs" id="semester-tabs" role="tablist"></div>
+          <div class="academic-kpis" id="academic-summary"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="grades-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course Title</th>
+                <th>Credits</th>
+                <th>Points</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody id="grades-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <section id="api-lab" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">04 / UNDER THE HOOD</span>
-          <h2>Live Python API Playground</h2>
-          <p class="section-note">This portfolio is served by a live Python REST API. Click any endpoint below to inspect its real JSON response.</p>
-        </div>
+      <div class="section-header">
+        <span class="eyebrow-pill">BACKEND ARCHITECTURE</span>
+        <h2>Live Python <span class="text-cyan">REST API</span></h2>
+        <p class="section-subtitle">Every section on this site is served dynamically by Python. Inspect any endpoint live.</p>
       </div>
 
       <div class="api-playground">
@@ -174,10 +239,12 @@
           <button type="button" class="endpoint-btn" data-endpoint="/api/skills">GET /api/skills</button>
           <button type="button" class="endpoint-btn" data-endpoint="/api/github">GET /api/github</button>
         </div>
-        <div class="api-viewer">
+
+        <div class="glass-card api-viewer">
           <div class="api-viewer-bar">
-            <span id="api-current-url">/api/health</span>
-            <span id="api-status-code" class="code-badge">200 OK</span>
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="api-path" id="api-current-url">/api/health</span>
+            <span class="status-code" id="api-status-code">200 OK</span>
           </div>
           <pre id="api-output">Fetching endpoint...</pre>
         </div>
@@ -185,37 +252,68 @@
     </section>
 
     <section id="contact" class="section container">
-      <div class="contact-box">
-        <div class="contact-info">
-          <span class="eyebrow">05 / CONNECT</span>
-          <h2>Let's Build Something Cool Together.</h2>
-          <p>
-            Open to engineering internships, AI/ML collaborations, hackathons, and Python backend projects. Messages go straight into the portfolio's SQLite API database.
-          </p>
-          <div class="contact-links">
-            <a href="https://github.com/shrapple-siva" target="_blank" rel="noopener noreferrer">github.com/shrapple-siva ↗</a>
-            <a href="https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a>
+      <div class="section-header">
+        <span class="eyebrow-pill">GET IN TOUCH</span>
+        <h2>Let's Connect &amp; <span class="text-cyan">Collaborate</span></h2>
+        <p class="section-subtitle">Open to engineering internships, AI/ML builds, and Python backend collaborations.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <a href="https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/" target="_blank" rel="noopener noreferrer" class="glass-card contact-link-card">
+            <div class="pillar-icon icon-cyan">in</div>
+            <div>
+              <strong>LinkedIn</strong>
+              <span>sharvesh-sivakumar-0236663a7</span>
+            </div>
+            <span class="arrow">&rarr;</span>
+          </a>
+
+          <a href="https://github.com/shrapple-siva" target="_blank" rel="noopener noreferrer" class="glass-card contact-link-card">
+            <div class="pillar-icon icon-violet">GH</div>
+            <div>
+              <strong>GitHub</strong>
+              <span>github.com/shrapple-siva</span>
+            </div>
+            <span class="arrow">&rarr;</span>
+          </a>
+
+          <a href="https://chatgpt.com/u/sharveshtpr" target="_blank" rel="noopener noreferrer" class="glass-card contact-link-card">
+            <div class="pillar-icon icon-cyan">AI</div>
+            <div>
+              <strong>ChatGPT Profile</strong>
+              <span>chatgpt.com/u/sharveshtpr</span>
+            </div>
+            <span class="arrow">&rarr;</span>
+          </a>
+
+          <div class="glass-card contact-link-card">
+            <div class="pillar-icon icon-violet">LOC</div>
+            <div>
+              <strong>Location</strong>
+              <span>Semmancheri, Chennai, India</span>
+            </div>
           </div>
         </div>
 
-        <form id="contact-form" class="contact-form" novalidate>
+        <form id="contact-form" class="glass-card contact-form" novalidate>
           <div class="form-row">
             <label for="contact-name">Your Name</label>
-            <input id="contact-name" name="name" type="text" placeholder="Ada Lovelace" required />
+            <input id="contact-name" name="name" type="text" placeholder="Enter your name" required />
           </div>
           <div class="form-row">
             <label for="contact-email">Email Address</label>
-            <input id="contact-email" name="email" type="email" placeholder="ada@example.com" required />
+            <input id="contact-email" name="email" type="email" placeholder="you@example.com" required />
           </div>
           <div class="form-row">
             <label for="contact-subject">Subject</label>
-            <input id="contact-subject" name="subject" type="text" placeholder="Collaboration / Opportunity" />
+            <input id="contact-subject" name="subject" type="text" placeholder="Internship / Project Inquiry" />
           </div>
           <div class="form-row">
             <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" rows="4" placeholder="Tell me what you're building..." required></textarea>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Write your message..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary full-width">Send via Python API →</button>
+          <button type="submit" class="btn btn-gradient full-width">Send Message &rarr;</button>
           <p id="contact-feedback" class="form-feedback" aria-live="polite"></p>
         </form>
       </div>
@@ -223,9 +321,35 @@
   </main>
 
   <footer class="footer container">
-    <p>© <span id="year"></span> Sharvesh Sivakumar • Built with Python REST API</p>
-    <a href="#top">Back to top ↑</a>
+    <div class="footer-left">
+      <span class="brand-badge small">SS</span>
+      <span>&copy; <span id="year"></span> Sharvesh Sivakumar &bull; AI/ML &amp; Python API Portfolio</span>
+    </div>
+    <a href="#home" class="back-top">&uarr; Top</a>
   </footer>
+
+  <!-- Interactive CLI Modal (Ctrl+K) -->
+  <div class="cli-backdrop" id="cli-modal" hidden>
+    <div class="cli-window" role="dialog" aria-modal="true" aria-labelledby="cli-title">
+      <div class="cli-titlebar">
+        <div class="window-dots">
+          <button type="button" class="dot-close" id="close-cli-btn" aria-label="Close terminal"></button>
+          <span></span>
+          <span></span>
+        </div>
+        <span id="cli-title">&gt;_ sharvesh@ai-lab:~ (CLI Mode)</span>
+        <span class="cli-hint">ESC to close</span>
+      </div>
+      <div class="cli-history" id="cli-history">
+        <p class="cli-cyan">Welcome to Sharvesh Sivakumar's Interactive Terminal.</p>
+        <p>Type <span class="cli-cyan">'help'</span> to view commands or try <span class="cli-cyan">'academics'</span>, <span class="cli-cyan">'projects'</span>, <span class="cli-cyan">'skills'</span>, or <span class="cli-cyan">'health'</span>.</p>
+      </div>
+      <form id="cli-form" class="cli-input-row">
+        <span class="cli-prompt-label">sharvesh@ai-lab:~$</span>
+        <input id="cli-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command and press Enter..." />
+      </form>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
 </body>

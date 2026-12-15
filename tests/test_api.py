@@ -135,7 +135,7 @@ class PortfolioApiTests(unittest.TestCase):
     def test_static_homepage_serves_html(self) -> None:
         status, html = self._request("/")
         self.assertEqual(status, 200)
-        self.assertIn("SHARVESH.DEV", html)
+        self.assertIn("SHARVESH", html)
         self.assertIn("/app.js", html)
 
 
