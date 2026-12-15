@@ -39,6 +39,16 @@ class PortfolioStorage:
                 )
                 """
             )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS verified_contacts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    phone TEXT NOT NULL,
+                    verified_at TEXT NOT NULL
+                )
+                """
+            )
             conn.commit()
 
     def get_profile(self) -> dict[str, Any]:
@@ -137,6 +147,35 @@ class PortfolioStorage:
                 """
                 SELECT id, name, email, subject, message, created_at
                 FROM messages
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def save_verified_contact(self, name: str, phone: str) -> dict[str, Any]:
+        """Persist an OTP-verified visitor phone contact in SQLite."""
+        verified_at = datetime.now(timezone.utc).isoformat()
+        with self._connect() as conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO verified_contacts (name, phone, verified_at)
+                VALUES (?, ?, ?)
+                """,
+                (name, phone, verified_at),
+            )
+            conn.commit()
+            row_id = cursor.lastrowid
+        return {"id": row_id, "name": name, "phone": phone, "verified_at": verified_at}
+
+    def list_verified_contacts(self, limit: int = 50) -> list[dict[str, Any]]:
+        """Return recent OTP-verified visitor phone requests."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT id, name, phone, verified_at
+                FROM verified_contacts
                 ORDER BY id DESC
                 LIMIT ?
                 """,

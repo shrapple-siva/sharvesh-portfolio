@@ -165,13 +165,31 @@ def answer_portfolio_question(
             ],
         }
 
+    if any(word in q for word in ("phone", "mobile", "number", "call", "whatsapp", "otp")):
+        return {
+            "bot": "Shrapple2.0",
+            "topic": "OTP Phone Exchange",
+            "answer": (
+                "For privacy, Sharvesh's phone number is shared automatically once you verify your own Indian mobile "
+                "number with a 6-digit SMS OTP."
+            ),
+            "facts": [
+                "Step 1: Enter your name & 10-digit mobile number",
+                "Step 2: Confirm the 6-digit OTP sent via SMS to unlock Sharvesh's number",
+            ],
+            "actions": [
+                {"label": "Verify Phone via OTP", "type": "scroll", "target": "#phone-exchange-card"},
+                {"label": "Send Email / Message", "type": "scroll", "target": "#contact"},
+            ],
+        }
+
     if any(word in q for word in ("contact", "hire", "linkedin", "reach", "connect", "email", "message")):
         return {
             "bot": "Shrapple2.0",
             "topic": "Connect & Contact",
             "answer": (
-                f"You can email Sharvesh directly at {email}, message him using the live contact form (saved in SQLite), "
-                "or connect on LinkedIn and GitHub."
+                f"You can email Sharvesh directly at {email}, request his phone number via SMS OTP verification, "
+                "message him using the SQLite contact form, or connect on LinkedIn and GitHub."
             ),
             "facts": [
                 f"Email: {email}",
@@ -179,6 +197,7 @@ def answer_portfolio_question(
                 f"GitHub: {links.get('github')}",
             ],
             "actions": [
+                {"label": "Request Phone (OTP)", "type": "scroll", "target": "#phone-exchange-card"},
                 {"label": "Jump to Contact Form", "type": "scroll", "target": "#contact"},
                 {"label": "Copy Email", "type": "copy", "target": email},
                 {"label": "Open LinkedIn", "type": "url", "target": links.get("linkedin", "")},

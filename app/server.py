@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, urlparse
 from app.analytics import build_json_resume, compute_academic_analytics
 from app.assistant import answer_portfolio_question
 from app.github_sync import GitHubSync
+from app.otp_service import OtpVerificationService
 from app.storage import PortfolioStorage
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -23,10 +24,15 @@ STATIC_DIR = ROOT_DIR / "static"
 DATA_DIR = ROOT_DIR / "data"
 
 
-def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[BaseHTTPRequestHandler]:
-    """Build a request handler class bound to storage and GitHub sync instances."""
+def create_handler(
+    storage: PortfolioStorage,
+    github_sync: GitHubSync,
+    otp_service: OtpVerificationService | None = None,
+) -> type[BaseHTTPRequestHandler]:
+    """Build a request handler class bound to storage, GitHub sync, and OTP service."""
     started_at = time.monotonic()
     metrics = {"api_requests": 0}
+    otp_mgr = otp_service or OtpVerificationService()
 
     class PortfolioHandler(BaseHTTPRequestHandler):
         server_version = "SharveshPortfolioAPI/2.0"
@@ -100,7 +106,22 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
                             "/api/chat",
                             "/api/ask",
                             "/api/contact",
+                            "/api/phone/status",
+                            "/api/phone/request-otp",
+                            "/api/phone/verify-otp",
                         ],
+                    },
+                )
+                return
+
+            if path == "/api/phone/status":
+                configured, detail = otp_mgr.is_configured()
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "enabled": configured,
+                        "provider": detail if configured else None,
+                        "reason": None if configured else detail,
                     },
                 )
                 return
@@ -207,7 +228,13 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
                         {"error": "Admin key required to read messages."},
                     )
                     return
-                self._send_json(HTTPStatus.OK, {"messages": storage.list_messages()})
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "messages": storage.list_messages(),
+                        "verified_contacts": storage.list_verified_contacts(),
+                    },
+                )
                 return
 
             if path.startswith("/api/"):
@@ -239,6 +266,53 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
                     self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                     return
                 self._send_json(HTTPStatus.OK, result)
+                return
+
+            if path == "/api/phone/request-otp":
+                try:
+                    data = self._read_json_body()
+                    result = otp_mgr.request_otp(
+                        visitor_name=str(data.get("name", "")),
+                        raw_phone=str(data.get("phone", "")),
+                    )
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                except LookupError as exc:
+                    self._send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+                    return
+                except RuntimeError as exc:
+                    self._send_json(HTTPStatus.BAD_GATEWAY, {"error": str(exc)})
+                    return
+                self._send_json(HTTPStatus.OK, result)
+                return
+
+            if path == "/api/phone/verify-otp":
+                try:
+                    data = self._read_json_body()
+                    verified = otp_mgr.verify_otp(
+                        raw_phone=str(data.get("phone", "")),
+                        otp_code=str(data.get("otp", "")),
+                    )
+                    saved = storage.save_verified_contact(
+                        name=verified["visitor_name"],
+                        phone=verified["visitor_phone"],
+                    )
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                except LookupError as exc:
+                    self._send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+                    return
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "status": "verified",
+                        "sharvesh_phone": verified["sharvesh_phone"],
+                        "contact_id": saved["id"],
+                        "message": "Your number is verified! Here is Sharvesh's contact number.",
+                    },
+                )
                 return
 
             if path == "/api/contact":
