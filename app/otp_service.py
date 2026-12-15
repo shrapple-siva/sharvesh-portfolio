@@ -68,6 +68,7 @@ class OtpVerificationService:
     def _send_fast2sms(self, mobile_10: str, otp: str, visitor_name: str) -> None:
         api_key = os.environ["FAST2SMS_API_KEY"].strip()
         otp_id = os.environ.get("FAST2SMS_OTP_ID", "").strip()
+        route = os.environ.get("FAST2SMS_ROUTE", "q").strip().lower()
 
         if otp_id:
             url = "https://www.fast2sms.com/dev/otp/send"
@@ -81,11 +82,18 @@ class OtpVerificationService:
             var_template = os.environ.get("FAST2SMS_VARS", "").strip()
             if var_template:
                 payload["variables_values"] = var_template.replace("{name}", visitor_name).replace("{otp}", otp)
-        else:
+        elif route == "otp":
             url = "https://www.fast2sms.com/dev/bulkV2"
             payload = {
                 "route": "otp",
                 "variables_values": otp,
+                "numbers": mobile_10,
+            }
+        else:
+            url = "https://www.fast2sms.com/dev/bulkV2"
+            payload = {
+                "route": "q",
+                "message": f"Your Sharvesh Portfolio verification OTP is {otp}. Valid for 5 minutes.",
                 "numbers": mobile_10,
             }
 
