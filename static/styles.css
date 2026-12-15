@@ -1378,3 +1378,108 @@ body {
     transform: none;
   }
 }
+
+/* Experience & Internships */
+.experience-timeline {
+  display: grid;
+  gap: 16px;
+}
+
+.exp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--emerald);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.exp-card.is-completed {
+  border-left-color: #64748b;
+}
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exp-top h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.18rem;
+  margin: 4px 0 2px;
+}
+
+.exp-org {
+  color: var(--emerald-bright);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.exp-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.exp-summary {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.exp-details-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exp-detail-chip {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.exp-detail-chip strong {
+  color: var(--emerald-bright);
+}
+
+.certs-wrap {
+  margin-top: 22px;
+}
+
+.certs-head {
+  margin-bottom: 12px;
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+
+.cert-card h4 {
+  margin: 4px 0 4px;
+  font-size: 0.94rem;
+}
+
+.cert-card small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+

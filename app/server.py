@@ -89,6 +89,7 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
                         "endpoints": [
                             "/api/health",
                             "/api/profile",
+                            "/api/experience",
                             "/api/academics",
                             "/api/analytics",
                             "/api/skills",
@@ -99,6 +100,17 @@ def create_handler(storage: PortfolioStorage, github_sync: GitHubSync) -> type[B
                             "/api/ask",
                             "/api/contact",
                         ],
+                    },
+                )
+                return
+
+            if path == "/api/experience":
+                profile = storage.get_profile()
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "internships": profile.get("internships", []),
+                        "certifications": profile.get("certifications", []),
                     },
                 )
                 return

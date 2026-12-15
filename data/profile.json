@@ -2,12 +2,14 @@
   "name": "Sharvesh Sivakumar",
   "display_name": "SHARVESH S",
   "handle": "shrapple-siva",
+  "email": "25am1104@stjosephstechnology.ac.in",
   "headline": "CSE (AI & ML) Engineering Student building smart automation, data science, and Python API experiences.",
-  "tagline": "AI & ML Undergrad • Python & Data Science • Smart Automation",
+  "tagline": "AI & ML Undergrad • AI Engineer Intern • Python & Data Science",
   "institution": "St. Joseph's Institute of Technology (An Autonomous Institution)",
   "location": "Semmancheri, Chennai, India",
   "degree": "B.E. Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
-  "bio": "I am an engineering student specializing in Artificial Intelligence and Machine Learning at St. Joseph's Institute of Technology, Chennai. With a current CGPA of 8.714 across 49 completed credits, I love combining C programming, data science, smart automation technologies, and Python web APIs to turn ideas into live, interactive products.",
+  "study_period": "Aug 2025 – Aug 2029",
+  "bio": "I am an engineering student specializing in Artificial Intelligence and Machine Learning at St. Joseph's Institute of Technology, Chennai (2025–2029), currently serving as an AI Engineer Intern at The Entrepreneurship Network (TEN). With a cumulative CGPA of 8.714 across 49 completed credits and hands-on Java & Machine Learning internship experience, I focus on turning AI, data, and Python APIs into reliable real-world systems.",
   "cgpa": 8.714,
   "credits_completed": 49,
   "links": {
@@ -15,35 +17,105 @@
     "linkedin": "https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/",
     "chatgpt_profile": "https://chatgpt.com/u/sharveshtpr"
   },
+  "internships": [
+    {
+      "id": "ten-ai-intern",
+      "role": "AI Engineer Intern",
+      "organization": "The Entrepreneurship Network (TEN)",
+      "domain": "Artificial Intelligence",
+      "period": "Current • 3 Months",
+      "mode": "Remote",
+      "status": "Current",
+      "summary": "Working in the Artificial Intelligence domain as an AI Engineer Intern, applying machine learning and Python engineering skills to real-world AI workflows.",
+      "details": {
+        "Employee ID": "TEN/AI/17272002",
+        "Member ID": "TEN-STU-000946",
+        "Email": "25am1104@stjosephstechnology.ac.in"
+      },
+      "tags": ["Artificial Intelligence", "Python", "AI Engineering"]
+    },
+    {
+      "id": "persevex-ml-intern",
+      "role": "Machine Learning Trainee & Intern",
+      "organization": "Persevex Education Consultancy LLP",
+      "domain": "Machine Learning",
+      "period": "Dec 2026 – Mar 2027 (3 Months)",
+      "mode": "Remote (Bengaluru)",
+      "status": "Ongoing",
+      "summary": "Selected for a 3-month Machine Learning Training and Internship Program (1 month training + 2 months internship) involving domain-specific ML tasks and mentor check-ins.",
+      "details": {},
+      "tags": ["Machine Learning", "Model Training", "Remote Mentorship"]
+    },
+    {
+      "id": "big-bucks-java-intern",
+      "role": "Java Intern",
+      "organization": "Big Bucks Innovation Private Limited",
+      "domain": "Java & Software Development",
+      "period": "11 Jun 2026 – 28 Jun 2026",
+      "mode": "Chennai (On-site / Offline)",
+      "status": "Completed",
+      "summary": "Completed an offline Java programming internship in Thoraipakkam, Chennai. Contributed to assigned software projects, strengthened Java fundamentals, and applied technical concepts in a professional environment.",
+      "details": {},
+      "tags": ["Java", "Software Engineering", "On-site"]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Agentic AI Certified Foundations Associate",
+      "issuer": "Oracle / Certified Foundations",
+      "issued": "Oct 2026",
+      "credential_id": ""
+    },
+    {
+      "title": "Cloud Computing — Beginner to Advance",
+      "issuer": "Cursa",
+      "issued": "Oct 2025",
+      "credential_id": "a7ce030f24f2f17596e2ca7782539c9f"
+    },
+    {
+      "title": "Networking and Web Technology",
+      "issuer": "Infosys Springboard",
+      "issued": "Jun 2026",
+      "credential_id": ""
+    },
+    {
+      "title": "JavaScript, HTML5, CSS3 & Next-Gen AI Engineering Workshop",
+      "issuer": "Infosys / Workshop",
+      "issued": "Jun – Aug 2026",
+      "credential_id": ""
+    }
+  ],
   "skills": [
     {
       "category": "Programming & APIs",
-      "accent": "coral",
+      "accent": "emerald",
       "items": [
         "Python (REST APIs & Automation)",
+        "Java Programming",
         "C Programming",
-        "JavaScript / HTML / CSS",
+        "JavaScript / HTML5 / CSS3",
         "SQLite & JSON Data Modeling"
       ]
     },
     {
       "category": "AI, ML & Data Science",
-      "accent": "lime",
+      "accent": "amber",
       "items": [
+        "Artificial Intelligence Engineering",
+        "Machine Learning Foundations",
         "Fundamentals of Data Science",
         "Statistics & Numerical Methods",
-        "Data Science Lab Workflows",
-        "Physics for Information Science"
+        "Agentic AI Foundations"
       ]
     },
     {
-      "category": "Smart Systems & Engineering",
-      "accent": "cyan",
+      "category": "Smart Systems & Cloud",
+      "accent": "emerald",
       "items": [
         "Smart Automation Technologies (O Grade Lab)",
-        "Problem Solving & Algorithmic Thinking",
-        "Engineering Graphics & Technical Design",
-        "Technical & Professional Communication"
+        "Cloud Computing Fundamentals",
+        "Networking & Web Technology",
+        "Problem Solving & Algorithmic Thinking"
       ]
     }
   ],

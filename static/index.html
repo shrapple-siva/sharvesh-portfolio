@@ -73,6 +73,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#assistant">Brief</a>
+        <a href="#experience">Experience</a>
         <a href="#analytics">Analytics</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
@@ -117,12 +118,12 @@
             <strong>St. Joseph's Institute of Technology</strong>
           </div>
           <div>
-            <small>SPECIALIZATION</small>
-            <strong>Artificial Intelligence &amp; ML</strong>
+            <small>CURRENT ROLE</small>
+            <strong>AI Engineer Intern &bull; TEN</strong>
           </div>
           <div>
-            <small>STATUS</small>
-            <strong>Open to Internships &amp; Collabs</strong>
+            <small>EMAIL</small>
+            <strong id="hero-email">25am1104@stjosephstechnology.ac.in</strong>
           </div>
         </div>
       </div>
@@ -178,10 +179,11 @@
             Query verified transcript metrics, lab achievements, technical stack, and availability directly from the Python backend (<code>POST /api/ask</code>).
           </p>
           <div class="quick-prompts" id="quick-prompts">
+            <button type="button" class="prompt-pill" data-q="Tell me about Sharvesh's current and past internships.">Internships &amp; Experience</button>
             <button type="button" class="prompt-pill" data-q="What is Sharvesh's CGPA and top grades?">CGPA &amp; Top Grades</button>
             <button type="button" class="prompt-pill" data-q="What programming and AI skills does he have?">Skills &amp; Tech Stack</button>
             <button type="button" class="prompt-pill" data-q="What projects and labs has he completed?">Projects &amp; Labs</button>
-            <button type="button" class="prompt-pill" data-q="Where does he study and how can I contact him?">College &amp; Contact</button>
+            <button type="button" class="prompt-pill" data-q="How can I contact him?">Email &amp; Contact</button>
           </div>
         </div>
 
@@ -199,11 +201,31 @@
       </div>
     </section>
 
+    <!-- Experience & Internships -->
+    <section id="experience" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">01 / INDUSTRY EXPERIENCE</span>
+          <h2>Internships &amp; Verified Credentials</h2>
+        </div>
+        <span class="badge-emerald" id="internships-count-badge">3 Internships</span>
+      </div>
+
+      <div class="experience-timeline" id="experience-list"></div>
+
+      <div class="certs-wrap">
+        <div class="certs-head">
+          <span class="mono-label">VERIFIED CERTIFICATIONS &amp; WORKSHOPS</span>
+        </div>
+        <div class="certs-grid" id="certifications-grid"></div>
+      </div>
+    </section>
+
     <!-- Academic Analytics + What-If GPA Simulator -->
     <section id="analytics" class="section container">
       <div class="section-head">
         <div>
-          <span class="mono-label">01 / ACADEMIC INTELLIGENCE</span>
+          <span class="mono-label">02 / ACADEMIC INTELLIGENCE</span>
           <h2>Verified Transcript &amp; GPA Simulator</h2>
         </div>
         <div class="semester-tabs no-print" id="semester-tabs" role="tablist"></div>
@@ -272,7 +294,7 @@
     <section id="projects" class="section container">
       <div class="section-head">
         <div>
-          <span class="mono-label">02 / ENGINEERING BUILDS</span>
+          <span class="mono-label">03 / ENGINEERING BUILDS</span>
           <h2>Projects &amp; Lab Showcases</h2>
         </div>
         <div class="sync-row no-print">
@@ -292,7 +314,7 @@
     <section id="skills" class="section container">
       <div class="section-head">
         <div>
-          <span class="mono-label">03 / CAPABILITIES</span>
+          <span class="mono-label">04 / CAPABILITIES</span>
           <h2>Technical Stack &amp; Engineering Foundations</h2>
         </div>
       </div>
@@ -303,7 +325,7 @@
     <section id="api-console" class="section container no-print">
       <div class="section-head">
         <div>
-          <span class="mono-label">04 / LIVE PYTHON BACKEND</span>
+          <span class="mono-label">05 / LIVE PYTHON BACKEND</span>
           <h2>API Endpoints &amp; Machine-Readable Resume</h2>
         </div>
         <a href="/api/resume.json?download=true" class="btn btn-secondary">Download resume.json &darr;</a>
@@ -311,12 +333,12 @@
 
       <div class="api-playground">
         <div class="api-endpoints" id="api-endpoints">
-          <button type="button" class="endpoint-btn active" data-endpoint="/api/analytics">GET /api/analytics</button>
+          <button type="button" class="endpoint-btn active" data-endpoint="/api/experience">GET /api/experience</button>
+          <button type="button" class="endpoint-btn" data-endpoint="/api/analytics">GET /api/analytics</button>
           <button type="button" class="endpoint-btn" data-endpoint="/api/resume.json">GET /api/resume.json</button>
           <button type="button" class="endpoint-btn" data-endpoint="/api/metrics">GET /api/metrics</button>
           <button type="button" class="endpoint-btn" data-endpoint="/api/profile">GET /api/profile</button>
           <button type="button" class="endpoint-btn" data-endpoint="/api/projects">GET /api/projects</button>
-          <button type="button" class="endpoint-btn" data-endpoint="/api/health">GET /api/health</button>
         </div>
         <div class="api-viewer">
           <div class="api-viewer-bar">
@@ -332,12 +354,13 @@
     <section id="contact" class="section container no-print">
       <div class="contact-layout">
         <div class="contact-copy">
-          <span class="mono-label">05 / CONNECT</span>
+          <span class="mono-label">06 / CONNECT</span>
           <h2>Start a Conversation</h2>
           <p>
-            Looking for an engineering intern or collaborator in AI/ML, data workflows, or Python backend APIs? Send a message directly into the SQLite-backed endpoint.
+            Looking for an engineering intern or collaborator in AI/ML, data workflows, or Python backend APIs? Reach out via email or send a message directly into the SQLite-backed endpoint.
           </p>
           <div class="direct-links">
+            <a id="contact-email-link" href="mailto:25am1104@stjosephstechnology.ac.in">25am1104@stjosephstechnology.ac.in &nearr;</a>
             <a href="https://www.linkedin.com/in/sharvesh-sivakumar-0236663a7/" target="_blank" rel="noopener noreferrer">LinkedIn Profile &nearr;</a>
             <a href="https://github.com/shrapple-siva" target="_blank" rel="noopener noreferrer">GitHub (@shrapple-siva) &nearr;</a>
             <a href="https://chatgpt.com/u/sharveshtpr" target="_blank" rel="noopener noreferrer">ChatGPT Profile &nearr;</a>

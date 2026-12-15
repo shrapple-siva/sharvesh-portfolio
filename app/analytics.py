@@ -78,6 +78,7 @@ def build_json_resume(profile: dict[str, Any], projects: list[dict[str, Any]]) -
         "basics": {
             "name": profile.get("name"),
             "label": profile.get("degree"),
+            "email": profile.get("email"),
             "location": profile.get("location"),
             "summary": profile.get("bio"),
             "profiles": [
@@ -85,15 +86,29 @@ def build_json_resume(profile: dict[str, Any], projects: list[dict[str, Any]]) -
                 {"network": "LinkedIn", "url": profile.get("links", {}).get("linkedin")},
             ],
         },
+        "work": [
+            {
+                "name": item.get("organization"),
+                "position": item.get("role"),
+                "period": item.get("period"),
+                "location": item.get("mode"),
+                "status": item.get("status"),
+                "summary": item.get("summary"),
+                "highlights": item.get("tags", []),
+            }
+            for item in profile.get("internships", [])
+        ],
         "education": [
             {
                 "institution": profile.get("institution"),
                 "area": "Computer Science and Engineering (AI & ML)",
                 "studyType": "B.E.",
+                "period": profile.get("study_period"),
                 "score": f"CGPA {profile.get('cgpa')} ({profile.get('credits_completed')} credits completed)",
                 "semesters": profile.get("academics", []),
             }
         ],
+        "certificates": profile.get("certifications", []),
         "skills": [
             {"name": group.get("category"), "keywords": group.get("items", [])}
             for group in profile.get("skills", [])

@@ -144,25 +144,34 @@ class PortfolioApiTests(unittest.TestCase):
         self.assertEqual(analytics["o_grades"], 2)
         self.assertAlmostEqual(analytics["cgpa"], 8.714)
 
+        status, raw = self._request("/api/experience")
+        self.assertEqual(status, 200)
+        exp = json.loads(raw)
+        self.assertEqual(len(exp["internships"]), 3)
+        self.assertEqual(exp["internships"][0]["organization"], "The Entrepreneurship Network (TEN)")
+        self.assertEqual(exp["internships"][0]["details"]["Employee ID"], "TEN/AI/17272002")
+
         status, raw = self._request("/api/resume.json")
         self.assertEqual(status, 200)
         resume = json.loads(raw)
         self.assertEqual(resume["basics"]["name"], "Sharvesh Sivakumar")
+        self.assertEqual(resume["basics"]["email"], "25am1104@stjosephstechnology.ac.in")
+        self.assertEqual(len(resume["work"]), 3)
 
         status, raw = self._request("/api/metrics")
         self.assertEqual(status, 200)
         metrics = json.loads(raw)
-        self.assertGreaterEqual(metrics["api_requests"], 3)
+        self.assertGreaterEqual(metrics["api_requests"], 4)
 
         status, raw = self._request(
             "/api/ask",
             method="POST",
-            body={"question": "What is Sharvesh's CGPA?"},
+            body={"question": "What internships has Sharvesh done?"},
         )
         self.assertEqual(status, 200)
         ask_data = json.loads(raw)
-        self.assertEqual(ask_data["topic"], "Academics & Grades")
-        self.assertIn("8.714", ask_data["answer"])
+        self.assertEqual(ask_data["topic"], "Internships & Experience")
+        self.assertIn("The Entrepreneurship Network", ask_data["answer"])
 
     def test_static_homepage_serves_html(self) -> None:
         status, html = self._request("/")

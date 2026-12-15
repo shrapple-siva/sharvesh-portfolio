@@ -30,6 +30,17 @@ function renderProfile(profile) {
   document.getElementById("hero-bio").textContent = profile.bio;
   document.getElementById("link-github").href = profile.links.github;
   document.getElementById("link-linkedin").href = profile.links.linkedin;
+  if (profile.email) {
+    const heroEmail = document.getElementById("hero-email");
+    const contactEmail = document.getElementById("contact-email-link");
+    if (heroEmail) heroEmail.textContent = profile.email;
+    if (contactEmail) {
+      contactEmail.href = `mailto:${profile.email}`;
+      contactEmail.textContent = `${profile.email} ↗`;
+    }
+  }
+
+  renderExperience(profile.internships || [], profile.certifications || []);
 
   const grid = document.getElementById("skills-grid");
   grid.innerHTML = (profile.skills || [])
@@ -44,6 +55,69 @@ function renderProfile(profile) {
     `
     )
     .join("");
+}
+
+function renderExperience(internships, certifications) {
+  const countBadge = document.getElementById("internships-count-badge");
+  if (countBadge) {
+    countBadge.textContent = `${internships.length} Internships`;
+  }
+
+  const list = document.getElementById("experience-list");
+  if (list) {
+    list.innerHTML = internships
+      .map((item) => {
+        const isDone = String(item.status || "").toLowerCase() === "completed";
+        const statusCls = isDone ? "badge-amber" : "badge-emerald";
+        const details = Object.entries(item.details || {});
+        return `
+          <article class="exp-card ${isDone ? "is-completed" : ""}">
+            <div class="exp-top">
+              <div>
+                <span class="mono-label">${escapeHtml(item.domain || "Engineering")} &bull; ${escapeHtml(item.mode || "")}</span>
+                <h3>${escapeHtml(item.role)}</h3>
+                <div class="exp-org">${escapeHtml(item.organization)}</div>
+              </div>
+              <div class="exp-meta-badges">
+                <span class="stack-pill">${escapeHtml(item.period)}</span>
+                <span class="${statusCls}">${escapeHtml(item.status)}</span>
+              </div>
+            </div>
+            <p class="exp-summary">${escapeHtml(item.summary)}</p>
+            ${
+              details.length
+                ? `<div class="exp-details-grid">
+                    ${details
+                      .map(
+                        ([k, v]) => `<span class="exp-detail-chip"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</span>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+            <div class="stack-list">
+              ${(item.tags || []).map((tag) => `<span class="stack-pill">${escapeHtml(tag)}</span>`).join("")}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  const certGrid = document.getElementById("certifications-grid");
+  if (certGrid) {
+    certGrid.innerHTML = certifications
+      .map(
+        (c) => `
+        <article class="cert-card">
+          <span class="mono-label">${escapeHtml(c.issued)}</span>
+          <h4>${escapeHtml(c.title)}</h4>
+          <small>${escapeHtml(c.issuer)}${c.credential_id ? ` &bull; ID ${escapeHtml(c.credential_id)}` : ""}</small>
+        </article>
+      `
+      )
+      .join("");
+  }
 }
 
 function renderAnalytics(analytics) {
@@ -354,7 +428,7 @@ function setupControls() {
       runApiPlayground(btn.dataset.endpoint);
     });
   });
-  runApiPlayground("/api/analytics");
+  runApiPlayground("/api/experience");
 
   const form = document.getElementById("contact-form");
   const feedback = document.getElementById("contact-feedback");
@@ -404,7 +478,7 @@ async function init() {
     renderAcademics(academics);
     renderAnalytics(analytics);
     await loadProjects(false);
-    await askAssistant("What is Sharvesh's CGPA and top grades?");
+    await askAssistant("Tell me about Sharvesh's current and past internships.");
   } catch (err) {
     document.getElementById("api-status-pill").textContent = "● API OFFLINE";
     console.error(err);
